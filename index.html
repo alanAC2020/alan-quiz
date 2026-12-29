@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan's Quiz for Mariza</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      color: #f5f5f5;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 28px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.6rem; }
+    .meta { font-size: 0.9rem; color: #b8c1ec; margin-bottom: 18px; }
+    .prompt { font-size: 1.15rem; line-height: 1.5; margin-bottom: 20px; }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    input:focus { border-color: #e94560; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #e94560;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+    button:hover { background: #ff5673; }
+    button:active { transform: scale(0.98); }
+    .feedback {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 500;
+      display: none;
+    }
+    .feedback.correct { display: block; background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: #a3f7c4; }
+    .feedback.wrong { display: block; background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #ffb3aa; }
+    .score-box { font-size: 2.4rem; font-weight: 700; color: #e94560; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="card" id="app"></div>
+
+  <script>
+    const questions = [
+      {
+        label: "First question",
+        q: "How old is Alan?",
+        type: "number",
+        check: (val) => val.trim() === "17",
+        ok: "Correct, that was easy right?",
+        bad: "you are dumb"
+      },
+      {
+        label: "Second question",
+        q: "Does Alan like cat or dog?",
+        type: "text",
+        check: (val) => val.trim().toUpperCase() === "CAT",
+        ok: "correct, that is still easy ik",
+        bad: "wrong, you dummy"
+      },
+      {
+        label: "Third question",
+        q: "Does Alan have PlayStation 5 or PlayStation 4?",
+        type: "text",
+        check: (val) => val.trim().toUpperCase() === "PLAYSTATION 4",
+        ok: "correct, that was kinda harder than the previous questions",
