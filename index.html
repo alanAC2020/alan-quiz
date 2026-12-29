@@ -1,144 +1,153 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alan's Quiz for Mariza</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
-      color: #f5f5f5;
-      padding: 20px;
-    }
-    .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 18px;
-      padding: 28px;
-      width: 100%;
-      max-width: 480px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-      text-align: center;
-    }
-    h1 { margin: 0 0 8px; font-size: 1.6rem; }
-    .meta { font-size: 0.9rem; color: #b8c1ec; margin-bottom: 18px; }
-    .prompt { font-size: 1.15rem; line-height: 1.5; margin-bottom: 20px; }
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(0, 0, 0, 0.25);
+      font-family: Arial, sans-serif;
+      background: #141e30;
       color: #fff;
-      font-size: 1rem;
-      margin-bottom: 12px;
-      outline: none;
+      padding: 16px;
     }
-    input:focus { border-color: #e94560; }
-    button {
+    .box {
+      width: 100%;
+      max-width: 460px;
+      background: #1f2d46;
+      padding: 24px;
+      border-radius: 14px;
+    }
+    input, button {
       width: 100%;
       padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
       border: none;
-      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button {
       background: #e94560;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
+      color: #fff;
+      font-weight: bold;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.2s ease;
     }
-    button:hover { background: #ff5673; }
-    button:active { transform: scale(0.98); }
-    .feedback {
-      margin-top: 16px;
-      padding: 12px;
-      border-radius: 10px;
-      font-weight: 500;
-      display: none;
-    }
-    .feedback.correct { display: block; background: rgba(46, 204, 113, 0.2); border: 1px solid #2ecc71; color: #a3f7c4; }
-    .feedback.wrong { display: block; background: rgba(231, 76, 60, 0.2); border: 1px solid #e74c3c; color: #ffb3aa; }
-    .score-box { font-size: 2.4rem; font-weight: 700; color: #e94560; margin: 12px 0; }
+    #msg { margin-top: 12px; font-weight: bold; }
   </style>
 </head>
 <body>
-  <div class="card" id="app"></div>
+  <div class="box">
+    <h2 id="title">Hello Mariza</h2>
+    <p id="q">Me Alan. I will ask you 10 questions about me. Are you ready? (Enter Yes or No)</p>
+    <input id="ans" type="text" placeholder="Type here...">
+    <button id="btn" type="button">Submit</button>
+    <p id="msg"></p>
+  </div>
 
   <script>
-    const questions = [
-      {
-        label: "First question",
-        q: "How old is Alan?",
-        type: "number",
-        check: (val) => val.trim() === "17",
-        ok: "Correct, that was easy right?",
-        bad: "you are dumb"
-      },
-      {
-        label: "Second question",
-        q: "Does Alan like cat or dog?",
-        type: "text",
-        check: (val) => val.trim().toUpperCase() === "CAT",
-        ok: "correct, that is still easy ik",
-        bad: "wrong, you dummy"
-      },
-      {
-        label: "Third question",
-        q: "Does Alan have PlayStation 5 or PlayStation 4?",
-        type: "text",
-        check: (val) => val.trim().toUpperCase() === "PLAYSTATION 4",
-        ok: "correct, that was kinda harder than the previous questions",
-        bad: "wrong, you are dumb"
-      },
-      {
-        label: "Fourth question",
-        q: "Who was the singer who made my childhood?",
-        type: "text",
-        check: (val) => {
-          const v = val.trim().toUpperCase();
-          return v === "ALANWALKER" || v === "ALAN WALKER";
-        },
-        ok: "correct, okay the questions are getting harder",
-        bad: "part of the answer is in my name (alan)"
-      },
-      {
-        label: "Fifth question",
-        q: "What is my fav color on cats?",
-        type: "text",
-        check: (val) => {
-          const v = val.trim().toUpperCase();
-          return v === "GREY" || v === "GRAY";
-        },
-        ok: "correct, im impressed",
-        bad: "wrong, im disappointed"
-      },
-      {
-        label: "Sixth question",
-        q: "Is Alan nonchalant or chalant?",
-        type: "text",
-        check: (val) => val.trim().toUpperCase() === "NONCHALANT",
-        ok: "correct, haha im always nonchalant",
-        bad: "wrong, im always nonchalant"
-      },
-      {
-        label: "Seventh question",
-        q: "What’s the one thing I overthink way too much?",
-        type: "text",
-        check: (val) => val.trim().toUpperCase().includes("HEIGHT"),
-        ok: "correct",
-        bad: "wrong, it is my height"
-      },
-      {
-        label: "Eighth question",
-        q: "If I’m stressed or having a bad day, do I actually want advice, a distraction, or to be left alone?",
-        type: "text",
-        check: (val) => val.trim().toUpperCase() === "TO BE LEFT ALONE",
-        ok: "correct!",
-        bad: "wrong!"
+    window.onerror = function(e) {
+      document.getElementById("msg").textContent = "JS Error: " + e;
+    };
+
+    var questions = [
+      ["First question: How old is Alan?", ["17"], "Correct, that was easy right?", "you are dumb"],
+      ["Second question: Does Alan like cat or dog?", ["CAT"], "correct, that is still easy ik", "wrong, you dummy"],
+      ["Third question: Does Alan have PlayStation 5 or PlayStation 4?", ["PLAYSTATION 4"], "correct, that was kinda harder than the previous questions", "wrong, you are dumb"],
+      ["Fourth question: Who was the singer who made my childhood?", ["ALANWALKER", "ALAN WALKER"], "correct, okay the questions are getting harder", "part of the answer is in my name (alan)"],
+      ["Fifth question: What is my fav color on cats?", ["GREY", "GRAY"], "correct, im impressed", "wrong, im disappointed"],
+      ["Sixth question: Is Alan nonchalant or chalant?", ["NONCHALANT"], "correct, haha im always nonchalant", "wrong, im always nonchalant"],
+      ["Seventh question: What's the one thing I overthink way too much?", ["__HEIGHT__"], "correct", "wrong, it is my height"],
+      ["Eighth question: If I'm stressed or having a bad day, do I actually want advice, a distraction, or to be left alone?", ["TO BE LEFT ALONE"], "correct!", "wrong!"],
+      ["Ninth question: Am I better at giving advice or way better at just listening and hyping you up or am I both?", ["BOTH"], "correct, haha me so cool", "wrong!, you baka"],
+      ["THE LAST QUESTION: What was my first Roblox account username?", ["AHMEDXD_GAMER121"], "correct, you are so good", "wrong!, how dare you forget it"]
+    ];
+
+    var stage = -1; // -1 = intro, 0..9 = questions, 10 = done
+    var waitingNext = false;
+    var score = 0;
+
+    var titleEl = document.getElementById("title");
+    var qEl = document.getElementById("q");
+    var ansEl = document.getElementById("ans");
+    var btnEl = document.getElementById("btn");
+    var msgEl = document.getElementById("msg");
+
+    function showQuestion() {
+      msgEl.textContent = "";
+      ansEl.value = "";
+      ansEl.style.display = "block";
+      waitingNext = false;
+      btnEl.textContent = "Submit";
+
+      if (stage >= questions.length) {
+        titleEl.textContent = "Finished!";
+        qEl.textContent = "Your total score is " + score + "/10";
+        ansEl.style.display = "none";
+        btnEl.textContent = "Play Again";
+        return;
+      }
+
+      titleEl.textContent = "Score: " + score + "/10";
+      qEl.textContent = questions[stage][0];
+      ansEl.focus();
+    }
+
+    btnEl.addEventListener("click", function() {
+      if (stage === -1) {
+        var v = ansEl.value.trim().toUpperCase();
+        if (v === "YES") {
+          msgEl.textContent = "okay good";
+          stage = 0;
+          setTimeout(showQuestion, 700);
+        } else {
+          msgEl.textContent = "get out";
+        }
+        return;
+      }
+
+      if (stage >= questions.length) {
+        score = 0;
+        stage = -1;
+        titleEl.textContent = "Hello Mariza";
+        qEl.textContent = "Me Alan. I will ask you 10 questions about me. Are you ready? (Enter Yes or No)";
+        ansEl.value = "";
+        ansEl.style.display = "block";
+        msgEl.textContent = "";
+        btnEl.textContent = "Submit";
+        return;
+      }
+
+      if (!waitingNext) {
+        var raw = ansEl.value.trim().toUpperCase();
+        var item = questions[stage];
+        var accepted = item[1];
+        var ok = false;
+
+        if (accepted[0] === "__HEIGHT__") {
+          ok = raw.indexOf("HEIGHT") !== -1;
+        } else {
+          ok = accepted.indexOf(raw) !== -1;
+        }
+
+        if (ok) {
+          score++;
+          msgEl.textContent = item[2];
+        } else {
+          msgEl.textContent = item[3];
+        }
+        waitingNext = true;
+        btnEl.textContent = "Next";
+      } else {
+        stage++;
+        showQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
