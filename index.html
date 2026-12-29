@@ -95,3 +95,50 @@
         type: "text",
         check: (val) => val.trim().toUpperCase() === "PLAYSTATION 4",
         ok: "correct, that was kinda harder than the previous questions",
+        bad: "wrong, you are dumb"
+      },
+      {
+        label: "Fourth question",
+        q: "Who was the singer who made my childhood?",
+        type: "text",
+        check: (val) => {
+          const v = val.trim().toUpperCase();
+          return v === "ALANWALKER" || v === "ALAN WALKER";
+        },
+        ok: "correct, okay the questions are getting harder",
+        bad: "part of the answer is in my name (alan)"
+      },
+      {
+        label: "Fifth question",
+        q: "What is my fav color on cats?",
+        type: "text",
+        check: (val) => {
+          const v = val.trim().toUpperCase();
+          return v === "GREY" || v === "GRAY";
+        },
+        ok: "correct, im impressed",
+        bad: "wrong, im disappointed"
+      },
+      {
+        label: "Sixth question",
+        q: "Is Alan nonchalant or chalant?",
+        type: "text",
+        check: (val) => val.trim().toUpperCase() === "NONCHALANT",
+        ok: "correct, haha im always nonchalant",
+        bad: "wrong, im always nonchalant"
+      },
+      {
+        label: "Seventh question",
+        q: "What’s the one thing I overthink way too much?",
+        type: "text",
+        check: (val) => val.trim().toUpperCase().includes("HEIGHT"),
+        ok: "correct",
+        bad: "wrong, it is my height"
+      },
+      {
+        label: "Eighth question",
+        q: "If I’m stressed or having a bad day, do I actually want advice, a distraction, or to be left alone?",
+        type: "text",
+        check: (val) => val.trim().toUpperCase() === "TO BE LEFT ALONE",
+        ok: "correct!",
+        bad: "wrong!"
